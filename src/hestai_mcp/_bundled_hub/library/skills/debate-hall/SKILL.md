@@ -165,7 +165,7 @@ META:
     complex_architectural_decision,
     multiple_valid_approaches,
     unclear_tradeoffs,
-    reviewer_disagreement[CE⇌CRS],
+    reviewer_families_disagree[a_NOTE_the_HO_cannot_settle_by_test],
     high_risk_implementation
   ]
   INTEGRATION::[
