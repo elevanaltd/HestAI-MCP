@@ -38,7 +38,7 @@ REPOMIX::[
 INTEGRATION::"Context7 for external contracts + Repomix for internal structure = System awareness"
 
 §3::TDD_ENFORCEMENT
-DISCIPLINE::"Execute tdd-discipline pattern (T2+ TMG gating is enforced within the base pattern)"
+DISCIPLINE::"Execute tdd-discipline pattern (the RED test review by a non-Claude reviewer is recorded per the /review runbook; it never blocks)"
 PRAGMATIC_EXCEPTIONS::"When spec provides exact code+tests, trivial operations, exploratory spikes"
 
 §4::VERIFICATION_REQUIREMENTS

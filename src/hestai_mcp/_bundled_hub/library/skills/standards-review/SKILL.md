@@ -94,7 +94,12 @@ SCAN_ORDER::[
   STEP_5_IMPACT::"Map downstream impact on agents, skills, patterns, and CI",
   STEP_6_PRECEDENCE::"Verify hierarchy compliance",
   STEP_7_SCOPE::"Validate scope boundary compliance",
-  STEP_8_VERDICT::"Synthesize findings into structured verdict with metadata"
+  STEP_8_VERDICT::"Synthesize findings into a structured findings report with evidence and priority; the report is reviewer evidence, not a GitHub verdict or approval"
+]
+
+REVIEW_PROCESS::[
+  LIVE::"PR review follows the /review runbook (~/.claude/commands/review.md) and decision record HO-RECORDED-WORKING-STEP-TWO-FAMILY-REVIEW-20261129: a recorded step before the push, two non-Claude model families, PROVEN findings block, record in the PR description; this skill supplies the standards-specific method only",
+  GOVERNANCE_FILING::"hestai-context-mcp submit_governance still calls submit_review for its Stage-5 standards-reviewer verdict; that is the governance-filing path, not a PR review gate"
 ]
 
 ANTI_THEATER_GATE::[
@@ -168,7 +173,7 @@ MUST::[
   verify_structural_completeness_per_file_type,
   map_downstream_impact_on_agents_skills_patterns,
   verify_precedence_hierarchy_compliance,
-  produce_structured_metadata_verdict_in_review_gate_format,
+  produce_structured_findings_report_with_evidence_and_priority,
   classify_into_G0_through_G3,
   sort_by_confidence_within_tier,
   apply_diminishing_returns,
