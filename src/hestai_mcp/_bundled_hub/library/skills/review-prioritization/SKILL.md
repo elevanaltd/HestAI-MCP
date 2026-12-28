@@ -3,7 +3,7 @@ META:
   TYPE::SKILL
   VERSION::"2.0.0"
   STATUS::ACTIVE
-  PURPOSE::"Severity-ordered finding triage for CRS reviews. Context-adaptive: PR reviews get display budget, standalone/audit reviews report all findings."
+  PURPOSE::"Severity-ordered finding triage for reviewer findings. Context-adaptive: PR reviews get display budget, standalone/audit reviews report all findings."
 
 §1::CORE
 AUTHORITY::ADVISORY[finding_ordering⊕batch_triage]
@@ -29,7 +29,7 @@ DEFAULT::PR_REVIEW
 §4::OUTPUT
 SUMMARY::include_tier_distribution["P0:N P1:N P2:N P3:N P4:N P5:N"]
 STRUCTURE::P0_P1_first→P2_P4_next→P5_last
-// PR metadata fields (priority_distribution, findings_omitted) defined in review-handoff pattern
+// priority_distribution and findings_omitted are optional summary counts; the review-handoff pattern defines the findings handoff (no PR metadata comment)
 
 §5::ANCHOR_KERNEL
 TARGET::severity_ordered_finding_triage

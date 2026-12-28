@@ -196,7 +196,7 @@ A triage mechanism will:
 Resolution connects debate outputs to governance amendments:
 - Debate synthesis produces governance improvement recommendation
 - Recommendation becomes PR to governance source (Vault for identity artifacts like skills/agents/standards, hestai-context-mcp for context artifacts)
-- Standard review chain applies (TMG, CRS, CE per tier)
+- The recorded pre-push two-family review applies (see `standards/rules/review-requirements.oct.md`)
 - Friction record linked to resolution for audit trail
 
 ---

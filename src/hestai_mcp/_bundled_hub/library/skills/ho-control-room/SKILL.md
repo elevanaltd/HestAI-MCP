@@ -121,14 +121,12 @@ DIRECT_WRITE_ALLOWED:
 
 BLOCKED_TOOLS::[NotebookEdit, MultiEdit, mcp__supabase__apply_migration, mcp__supabase__execute_sql, mcp__supabase__deploy_edge_function]
 
-QUALITY_GATES:
-  CHAIN::"TMG[goose,test-methodology-guardian]→CRS[gemini,code-review-specialist]→CE[codex,critical-engineer]→merge"
-  T0::"[docs, tests, locks, generated JSON]→exempt"
-  T1::"[<10_lines, single_file, no_security, no_new_tests]→self_review"
-  T2::"[10-500_lines]→TMG⊕CRS⊕CE"
-  T3::"[>500_lines, security, architecture, hooks, tools, MCP]→TMG⊕CRS⊕CE⊕CIV[goose,critical-implementation-validator]"
-  T4::"[manual_only]→TMG⊕CRS⊕CE⊕CIV⊕PE[goose,principal-engineer]"
-  REWORK::"blocking→resume(implementation-lead,agent_id)→fix→signoff→cycle"
+REVIEW:
+  // Points at the live process; does not restate it.
+  AUTHORITY::"/review runbook (~/.claude/commands/review.md) and decision record HO-RECORDED-WORKING-STEP-TWO-FAMILY-REVIEW-20261129"
+  SHAPE::"recorded working step BEFORE the push: two non-Claude model families via mcp__pal__clink in per-reviewer clones, PROVEN findings block, record in the PR description"
+  NEVER::"submit_review, or a GitHub verdict, approval or status"
+  REWORK::"proven finding→resume(implementation-lead,agent_id)→fix→re-review per the runbook"
 
 TRAPS_TO_AVOID::[
   context_burn::["Let me deep-dive into this code..."→delegate_to_ho-liaison],

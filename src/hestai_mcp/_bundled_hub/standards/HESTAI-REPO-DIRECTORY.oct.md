@@ -23,7 +23,7 @@ HESTAI_MCP::[
     submit_review
   ],
   STATUS::operational,
-  NOTES::"Planned merge with odyssean-anchor-mcp into hestai-core-mcp. Hosts agent definitions, skills library, standards rules in .hestai-sys/"
+  NOTES::"Planned merge with odyssean-anchor-mcp into hestai-core-mcp. Hosts agent definitions, skills library, standards rules in .hestai-sys/. Measured 2026-12-13: clock_in, clock_out and submit_review are soft-deprecated legacy tools (src/hestai_mcp/modules/tools/shared/legacy_deprecation.py); submit_review is not the code-review path, review is a recorded pre-push two-family step (standards/rules/review-requirements.oct.md)."
 ]
 ODYSSEAN_ANCHOR_MCP::[
   WHAT::"Agent identity binding via 3-stage cryptographic-style ceremony (REQUEST→LOCK→COMMIT)",

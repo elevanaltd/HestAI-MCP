@@ -1,83 +1,46 @@
 ===REVIEW_HANDOFF===
 META:
   TYPE::PATTERN_DEFINITION
-  VERSION::"1.0.0"
-  PURPOSE::"Define the exact handoff contract between CRS and CE in the review gate chain"
+  VERSION::"2.0.0"
+  PURPOSE::"Define the handoff of reviewer findings in the recorded pre-push two-family review: findings are structured, triaged by the HO, and recorded in the PR description"
   CANONICAL::".hestai-sys/library/patterns/review-handoff.oct.md"
   SOURCE::"src/hestai_mcp/_bundled_hub/library/patterns/review-handoff.oct.md"
 §1::CORE_PRINCIPLE
-ESSENTIAL::"CRS and CE must exchange structured, machine-readable metadata — implicit contracts cause integration failures"
-ANTI_PATTERN::"implicit_handoff<CRS_produces_prose⊕CE_parses_by_convention→brittle_chain⊕missed_findings>"
-ENFORCEMENT::"CRS output must contain REQUIRED metadata fields; ENRICHED fields are populated when available (full contract enforcement tracked in #345)"
-CHAIN::"CRS[gemini,code-review-specialist] → CE[codex,critical-engineer] → merge"
-TRIGGER_CONDITION::"T2+ PRs — CE reviews T2, T3, and T4 per gate chain"
+ESSENTIAL::"Reviewer findings cross a handoff to the HO and the implementation lead; an implicit handoff loses findings, so each finding stays one structured, triaged, recorded item"
+ANTI_PATTERN::"implicit_handoff<reviewer_produces_prose⊕HO_summarises_by_memory→merged_findings⊕lost_proof>"
+ENFORCEMENT::"The review process is the /review runbook (~/.claude/commands/review.md) under decision record HO-RECORDED-WORKING-STEP-TWO-FAMILY-REVIEW-20261129; this pattern states the handoff rule only and never restates the runbook"
+PROCESS::"review is a recorded working step BEFORE the push: two non-Claude model families via mcp__pal__clink in per-reviewer clones, PROVEN findings block, the record lives in the PR description"
+RETIRED::"the PR-comment metadata contract, submit_review verdicts, the review-gate workflow and the CRS to CE tier chain are retired and are not taught here"
 §2::DECISION_FRAMEWORK
-CRS_PRODUCES:
-  PR_COMMENT:
-    STRUCTURE::"EXECUTIVE_SUMMARY → CRITICAL_ISSUES → QUALITY_RECOMMENDATIONS → CODE_EXAMPLES"
-    METADATA_COMMENT::"<!-- review: {role,provider,verdict,sha,tier,findings,blocking,priority_distribution,triaged,findings_omitted} -->"
-    VERDICT_DECLARATION::"'CRS APPROVED: [assessment]' or 'CRS BLOCKED: [issues]'"
-    LINE_REFERENCES::"Every finding cites file path, line number, and confidence level"
-    CONFIDENCE_LABELS::"CONFIDENCE::(CERTAIN|HIGH|MODERATE) on each finding"
-  STRUCTURED_FIELDS:
-    tier::"T0|T1|T2|T3|T4 classification of PR scope"
-    verdict::"APPROVED|BLOCKED"
-    provider::"AI provider used for review (lowercase)"
-    role::"Short-form role identifier (CRS, CE, TMG, etc.)"
-    findings::"total finding count (integer)"
-    blocking::"blocking finding count (integer)"
-    sha::"First 7 characters of PR head commit SHA for audit trail"
-    priority_distribution::"P0:N P1:N P2:N P3:N P4:N P5:N (when review-prioritization skill loaded)"
-CE_EXPECTS:
-  REQUIRED:
-    metadata_comment_present::"<!-- review: {...} --> must exist in PR comment"
-    verdict_field::"APPROVED or BLOCKED must be extractable"
-    role_field::"short-form role identifier (CRS, CE, etc.)"
-  ENRICHED:
-    tier_field::"T0-T4 classification (populated in manual CRS review, planned for submit_review in #345)"
-    findings_count::"integer count of total findings (planned for submit_review in #345)"
-    blocking_count::"integer count of blocking findings (planned for submit_review in #345)"
-    priority_distribution::"P0-P5 counts for severity awareness (requires review-prioritization skill)"
-    triaged::"boolean indicating triage was applied"
-    findings_omitted::"count of triaged-out findings"
-  VALIDATION::[
-    "IF[metadata_comment_missing]→CE_BLOCKS_with_INSUFFICIENT_DATA",
-    "IF[tier_below_T2]→CE_skips_review",
-    "IF[verdict_is_BLOCKED]→CE_validates_blocking_issues_first",
-    "IF[verdict_is_APPROVED]→CE_performs_independent_deep_review"
-  ]
-HANDOFF_SEQUENCE::[
-  STEP_1::"CRS completes review and posts PR comment with metadata",
-  STEP_2::"review-gate.yml CI extracts metadata via scripts/validate_review.py",
-  STEP_3::"CE is invoked for T2+ PRs regardless of CRS verdict",
-  STEP_4::"CE reads CRS comment, extracts metadata, validates required fields",
-  STEP_5::"CE performs independent review with CRS findings as context",
-  STEP_6::"CE posts own verdict: 'CE APPROVED: [assessment]' or 'CE BLOCKED: [risks]'",
-  STEP_7::"CRS and CE verdicts required for T2+; T3+ additionally requires CIV; T4 requires PE"
-]
-METADATA_TEMPLATE::[
-  CRS_FORMAT::"<!-- review: {\"role\":\"CRS\",\"provider\":\"$MODEL\",\"verdict\":\"APPROVED\",\"sha\":\"$SHA\",\"tier\":\"T2\",\"findings\":12,\"blocking\":2,\"priority_distribution\":\"P0:1 P1:3 P2:5 P3:2 P4:1 P5:0\",\"triaged\":true,\"findings_omitted\":3} -->",
-  CE_FORMAT::"<!-- review: {\"role\":\"CE\",\"provider\":\"$MODEL\",\"verdict\":\"APPROVED\",\"sha\":\"$SHA\",\"tier\":\"T2\",\"findings\":N,\"blocking\":N} -->"
-]
+REVIEWER_PRODUCES:
+  FINDINGS::"each finding carries file and line, a stable F-number per reviewer, and evidence"
+  BODY::"the reviewer body is kept as a file referenced by hash in the checkpoint, never inline"
+  NO_VERDICT::"a reviewer returns findings as evidence; it never posts a GitHub verdict, approval or status"
+HO_TRIAGES:
+  PROVEN::"a finding with a failing test or a reproduced fault blocks; it returns to the implementation lead and the proving test is the RED for the fix"
+  NOTE::"any other finding is recorded with a disposition; a database or security note is never dropped without a test or a written reason"
+  ONE_LINE_PER_FINDING::"never merge findings or rewrite them into prose"
+RECORD:
+  CHECKPOINT::".hestai/state/work/<branch-slug>.md, appended by the HO"
+  PR_DESCRIPTION::"the checkpoint record is copied into the PR description"
+  MERGE_EVIDENCE::"each required check present and successful at head"
 §3::USED_BY
 AGENTS::[code-review-specialist,critical-engineer]
-CONTEXT::review_gate_chain⊕T2_plus_PR_validation⊕CRS_CE_handoff
-SCRIPTS::"scripts/validate_review.py"
+CONTEXT::recorded_pre_push_review⊕two_family_findings_handoff
 §5::ANCHOR_KERNEL
-TARGET::structured_CRS_to_CE_handoff_contract
+TARGET::structured_reviewer_findings_handoff_in_the_recorded_pre_push_review
 NEVER::[
-  omit_metadata_comment_from_CRS_output,
-  engage_CE_without_CRS_metadata,
-  merge_T2_plus_without_both_verdicts,
-  parse_CRS_output_by_convention_without_metadata,
-  skip_metadata_validation_in_CE
+  call_submit_review_as_a_review_gate,
+  post_a_GitHub_verdict_approval_or_status,
+  merge_findings_into_prose,
+  drop_a_PROVEN_finding,
+  restate_the_review_runbook_here
 ]
 MUST::[
-  include_metadata_comment_in_every_CRS_PR_comment,
-  validate_required_fields_before_CE_proceeds,
-  block_on_missing_metadata_not_missing_approval,
-  treat_CRS_findings_as_context_not_authority_for_CE,
-  extract_tier_to_determine_CE_engagement
+  follow_the_review_runbook_and_its_decision_record,
+  keep_one_structured_finding_per_item,
+  triage_every_finding_with_a_recorded_disposition,
+  record_the_review_in_the_PR_description
 ]
-GATE::"Does CRS output contain machine-readable metadata that CE can validate and consume?"
+GATE::"Is every reviewer finding a structured item with a recorded disposition, and is the review record in the PR description before merge?"
 ===END===

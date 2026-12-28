@@ -42,7 +42,7 @@ BOT_AUTHORS::[
 //   - cubic-dev-ai[bot] may appear as "cubic-bot"
 //   - github-actions is the CI automation account (not a [bot]-suffixed account);
 //     its comments are excluded from gate validation because CI status comments
-//     contain approval-like text that would falsely clear review gates.
+//     contain approval-like text that would be mistaken for a reviewer approval.
 // The validate_review.py _BOT_LOGIN_SET handles this by stripping [bot] from
 // ADVISORY_BOTS and adding known legacy variant logins.  When scanning for bot
 // comments, match against the normalized set, not the canonical names.
